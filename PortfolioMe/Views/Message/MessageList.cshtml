@@ -1,0 +1,261 @@
+﻿@model List<PortfolioMe.Entities.Message>
+@{
+    ViewData["Title"] = "MessageList";
+    Layout = "~/Views/AdminLayout/Index.cshtml";
+}
+
+<style>
+    .msg-row { cursor: pointer; }
+    .msg-row:hover { background-color: #1f2937; }
+</style>
+
+<div class="bg-gray-900 rounded-lg p-6">
+    <div class="flex items-center justify-between mb-6">
+        <div>
+            <h2 class="text-2xl font-semibold text-white">Messages</h2>
+            <p class="text-gray-400 text-sm mt-1">You can manage your incoming messages from here.</p>
+        </div>
+        <span class="bg-blue-500 text-white px-3 py-1 rounded-full text-sm" id="unreadBadge">
+            @Model.Count(m => !m.IsRead) Okunmadı
+        </span>
+    </div>
+    <br />
+    <div class="overflow-x-auto">
+        <table class="w-full">
+            <thead>
+                <tr class="border-b border-gray-700 text-gray-400 text-sm">
+                    <th class="text-left py-3 px-4">#</th>
+                    <th class="text-left py-3 px-4">Sender</th>
+                    <th class="text-left py-3 px-4">E-Mail</th>
+                    <th class="text-left py-3 px-4">Subject</th>
+                    <th class="text-left py-3 px-4">Date</th>
+                    <th class="text-left py-3 px-4">State</th>
+                    <th class="text-center py-3 px-4">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var message in Model)
+                {
+                    <tr id="row-@message.MessageId"
+                        class="msg-row border-b border-gray-800 transition-colors"
+                        onclick="openMessageModal(@message.MessageId)">
+                        <td class="py-4 px-4 text-gray-300">@message.MessageId</td>
+                        <td class="py-4 px-4">
+                            <span id="name-@message.MessageId"
+                                  class="text-white @(!message.IsRead ? "font-semibold" : "")">
+                                @message.NameSurname
+                            </span>
+                        </td>
+                        <td class="py-4 px-4 text-gray-400 text-sm">@message.Email</td>
+                        <td class="py-4 px-4">
+                            <span id="subject-@message.MessageId"
+                                  class="text-gray-300 @(!message.IsRead ? "font-medium" : "")">
+                                @message.Subject
+                            </span>
+                        </td>
+                        <td class="py-4 px-4 text-gray-400 text-sm">
+                            @message.SendDate.ToString("dd.MM.yyyy HH:mm")
+                        </td>
+                        <td class="py-4 px-4">
+                            <span id="status-@message.MessageId"
+                                  class="inline-flex items-center px-2 py-1 rounded-full text-xs @(message.IsRead ? "bg-gray-700 text-gray-300" : "bg-blue-500 text-white")">
+                                @(message.IsRead ? "Okundu" : "Yeni")
+                            </span>
+                        </td>
+                        <td class="py-4 px-4" onclick="event.stopPropagation()">
+                            <div class="flex items-center justify-center gap-2">
+                                <button type="button"
+                                        onclick="openMessageModal(@message.MessageId)"
+                                        class="p-2 hover:bg-gray-700 rounded-lg transition-colors"
+                                        title="Görüntüle">
+                                    <svg class="w-4 h-4 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                                    </svg>
+                                </button>
+                                <a href="@Url.Action("Delete", new { id = message.MessageId })"
+                                   onclick="return confirm('Bu mesajı silmek istediğinize emin misiniz?')"
+                                   class="p-2 hover:bg-gray-700 rounded-lg transition-colors"
+                                   title="Sil">
+                                    <svg class="w-4 h-4 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                                    </svg>
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <div class="mt-4 text-center text-gray-500 text-sm">
+        TOPLAM @Model.Count MESAJ LİSTELENİYOR.
+    </div>
+</div>
+
+@* ===================== MODAL ===================== *@
+<div id="messageModal"
+     style="display:none; position:fixed; inset:0; z-index:9999;
+            background:rgba(0,0,0,0.75); backdrop-filter:blur(4px);
+            align-items:center; justify-content:center; padding:1rem;">
+
+    <div id="modalCard"
+         style="position:relative; background:#111827; border:1px solid #374151;
+                border-radius:1rem; box-shadow:0 25px 50px rgba(0,0,0,0.5);
+                width:100%; max-width:640px;">
+
+        @* Header *@
+        <div style="display:flex; align-items:flex-start; justify-content:space-between;
+                    padding:1.5rem; border-bottom:1px solid #374151;">
+            <div style="display:flex; align-items:center; gap:.75rem;">
+                <div style="width:40px; height:40px; border-radius:50%; background:#2563eb;
+                            display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                    <svg style="width:20px;height:20px;" fill="none" stroke="white" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                              d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                    </svg>
+                </div>
+                <div>
+                    <div id="modalSenderName" style="color:white; font-weight:600; font-size:1.1rem;">—</div>
+                    <div id="modalSenderEmail" style="color:#9ca3af; font-size:.875rem;">—</div>
+                </div>
+            </div>
+            <button type="button" onclick="closeModal()"
+                    style="background:transparent; border:none; cursor:pointer;
+                           padding:4px; border-radius:8px; color:#6b7280;">
+                <svg style="width:20px;height:20px;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+        </div>
+
+        @* Meta *@
+        <div style="display:flex; align-items:center; gap:1rem;
+                    padding:.75rem 1.5rem; background:#1f2937;
+                    border-bottom:1px solid #374151; font-size:.875rem;">
+            <div style="display:flex; align-items:center; gap:.4rem;">
+                <svg style="width:16px;height:16px;color:#9ca3af;" fill="none" stroke="#9ca3af" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" />
+                </svg>
+                <span id="modalSubject" style="font-weight:500; color:white;">—</span>
+            </div>
+            <div style="display:flex; align-items:center; gap:.4rem; margin-left:auto; color:#6b7280;">
+                <svg style="width:16px;height:16px;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                </svg>
+                <span id="modalDate">—</span>
+            </div>
+        </div>
+
+        @* Body *@
+        <div style="padding:1.5rem; min-height:120px;">
+            <p id="modalBody" style="color:#d1d5db; line-height:1.75; white-space:pre-wrap; margin:0;">—</p>
+        </div>
+
+        @* Footer *@
+        <div style="display:flex; align-items:center; justify-content:flex-end; gap:.75rem;
+                    padding:1rem 1.5rem; border-top:1px solid #374151;">
+            <button type="button" onclick="closeModal()"
+                    style="padding:.5rem 1rem; border-radius:.5rem; background:#374151;
+                           border:none; color:#d1d5db; font-size:.875rem; cursor:pointer;">
+                Kapat
+            </button>
+            <a id="modalDeleteBtn" href="#"
+               onclick="return confirm('Bu mesajı silmek istediğinize emin misiniz?')"
+               style="padding:.5rem 1rem; border-radius:.5rem; background:#dc2626;
+                      color:white; font-size:.875rem; text-decoration:none;
+                      display:inline-flex; align-items:center; gap:.4rem;">
+                <svg style="width:16px;height:16px;" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                          d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                </svg>
+                Sil
+            </a>
+        </div>
+    </div>
+</div>
+
+<script>
+    var messages = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(
+        Model.Select(m => new {
+            id          = m.MessageId,
+            nameSurname = m.NameSurname,
+            email       = m.Email,
+            subject     = m.Subject,
+            detail      = m.MessageDetail,
+            isRead      = m.IsRead,
+            sendDate    = m.SendDate.ToString("dd.MM.yyyy HH:mm")
+        })
+    ));
+
+    var unreadCount = @Model.Count(m => !m.IsRead);
+
+    function openMessageModal(id) {
+        var msg = null;
+        for (var i = 0; i < messages.length; i++) {
+            if (messages[i].id === id) { msg = messages[i]; break; }
+        }
+        if (!msg) return;
+
+        document.getElementById('modalSenderName').textContent  = msg.nameSurname;
+        document.getElementById('modalSenderEmail').textContent = msg.email;
+        document.getElementById('modalSubject').textContent     = msg.subject;
+        document.getElementById('modalDate').textContent        = msg.sendDate;
+        document.getElementById('modalBody').textContent        = msg.detail || '(İçerik yok)';
+
+        var deleteUrl = '@Url.Action("Delete", "Message")';
+        document.getElementById('modalDeleteBtn').href = deleteUrl + '/' + id;
+
+        var modal = document.getElementById('messageModal');
+        modal.style.display = 'flex';
+
+        if (!msg.isRead) markAsRead(id);
+    }
+
+    function closeModal() {
+        document.getElementById('messageModal').style.display = 'none';
+    }
+
+    document.getElementById('messageModal').addEventListener('click', function(e) {
+        if (e.target === this) closeModal();
+    });
+
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') closeModal();
+    });
+
+    function markAsRead(id) {
+        fetch('@Url.Action("MarkAsRead", "Message")', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ id: id })
+        })
+        .then(function(r) { return r.json(); })
+        .then(function(data) {
+            if (!data.success) return;
+
+            var statusEl  = document.getElementById('status-'  + id);
+            var nameEl    = document.getElementById('name-'    + id);
+            var subjectEl = document.getElementById('subject-' + id);
+
+            if (statusEl) {
+                statusEl.textContent = 'Okundu';
+                statusEl.className   = 'inline-flex items-center px-2 py-1 rounded-full text-xs bg-gray-700 text-gray-300';
+            }
+            if (nameEl)    nameEl.classList.remove('font-semibold');
+            if (subjectEl) subjectEl.classList.remove('font-medium');
+
+            for (var i = 0; i < messages.length; i++) {
+                if (messages[i].id === id) { messages[i].isRead = true; break; }
+            }
+
+            unreadCount = Math.max(0, unreadCount - 1);
+            var badge = document.getElementById('unreadBadge');
+            if (badge) badge.textContent = unreadCount + ' Okunmadı';
+        })
+        .catch(function(e) { console.error('MarkAsRead error:', e); });
+    }
+</script>

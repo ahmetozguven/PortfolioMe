@@ -1,0 +1,45 @@
+﻿
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<!DOCTYPE html>
+<html lang="en-US">
+	@await Component.InvokeAsync("_DefaultHeadComponentPartial")
+<body>
+
+	<!-- Preloader -->
+	@await Component.InvokeAsync("_DefaultPreloaderComponentPartial")
+	
+	@await Component.InvokeAsync("_DefaultSidebarComponentPartial")
+	<!-- main layout -->
+	<main class="content">
+
+		<!-- section home -->
+	@await Component.InvokeAsync("_DefaultHomeComponentPartial")
+
+		<!-- section about -->
+		@await Component.InvokeAsync("_DefaultAboutComponentPartial")
+		@await Component.InvokeAsync("_DefaultStatisticComponentPartial")
+		@* @await Html.PartialAsync("~/Views/Test/Index.cshtml") *@
+		<!-- section services -->
+		@await Component.InvokeAsync("_DefaultServiceComponentPartial")
+		<!-- section experience -->
+		@await Component.InvokeAsync("_DefaultExperienceComponentPartial")
+		<!-- section works -->
+		@await Component.InvokeAsync("_DefaultPortfolioComponentPartial")
+		<!-- section testimonials -->
+		@await Component.InvokeAsync("_DefaultTestimonialComponentPartial")
+		<!-- section contact -->
+		@await Component.InvokeAsync("_DefaultContactComponentPartial")
+		<div class="spacer" data-height="96"></div>
+
+	</main>
+
+	<!-- SCRIPTS -->
+	@await Component.InvokeAsync("_DefaultScriptsComponentPartial")
+
+</body>
+</html>

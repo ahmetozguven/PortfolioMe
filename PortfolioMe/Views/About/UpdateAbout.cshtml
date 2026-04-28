@@ -1,0 +1,140 @@
+@model PortfolioMe.Entities.About
+@{
+    ViewData["Title"] = "UpdateAbout";
+    Layout = "~/Views/AdminLayout/Index.cshtml";
+}
+
+<div class="flex-1 overflow-y-auto p-8">
+    <div class="max-w-4xl mx-auto space-y-8">
+        <!-- Header Section -->
+        <div class="flex items-center justify-between">
+            <div>
+                <h3 class="text-2xl font-bold text-white">Update About</h3>
+                <p class="text-slate-400 text-sm mt-1">Edit your personal information and social media links below.</p>
+            </div>
+        </div>
+
+        <!-- Form Card -->
+        <div class="bg-card-dark rounded-xl border border-slate-800 overflow-hidden shadow-2xl">
+            <div class="p-8">
+                <form method="post" class="space-y-6">
+                    <input type="hidden" asp-for="AboutId" />
+
+                    <!-- Name Surname -->
+                    <div class="space-y-2">
+                        <label for="NameSurname" class="block text-sm font-semibold text-slate-300">
+                            Name Surname
+                            <span class="text-red-400">*</span>
+                        </label>
+                        <div class="relative">
+                            <span class="absolute left-4 top-1/2 -translate-y-1/2 material-symbols-outlined text-slate-500" style="font-size: 20px;">person</span>
+                            <input type="text"
+                                   id="NameSurname"
+                                   asp-for="NameSurname"
+                                   class="w-full pl-12 pr-4 py-3 bg-slate-900/50 border border-slate-700 rounded-lg text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all"
+                                   placeholder="Ex: John Doe"
+                                   required />
+                        </div>
+                    </div>
+
+                    <!-- Image URL -->
+                    <div class="space-y-2">
+                        <label for="ImageUrl" class="block text-sm font-semibold text-slate-300">
+                            Image URL
+                            <span class="text-red-400">*</span>
+                        </label>
+                        <div class="relative">
+                            <span class="absolute left-4 top-1/2 -translate-y-1/2 material-symbols-outlined text-slate-500" style="font-size: 20px;">image</span>
+                            <input type="text"
+                                   id="ImageUrl"
+                                   asp-for="ImageUrl"
+                                   class="w-full pl-12 pr-4 py-3 bg-slate-900/50 border border-slate-700 rounded-lg text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all"
+                                   placeholder="Ex: /images/profile.png"
+                                   required />
+                        </div>
+                    </div>
+
+                    <!-- Description -->
+                    <div class="space-y-2">
+                        <label for="Description" class="block text-sm font-semibold text-slate-300">
+                            Description
+                            <span class="text-red-400">*</span>
+                        </label>
+                        <div class="relative">
+                            <span class="absolute left-4 top-4 material-symbols-outlined text-slate-500" style="font-size: 20px;">description</span>
+                            <textarea id="Description"
+                                      asp-for="Description"
+                                      rows="5"
+                                      class="w-full pl-12 pr-4 py-3 bg-slate-900/50 border border-slate-700 rounded-lg text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all resize-none"
+                                      placeholder="Write a short bio about yourself..."
+                                      required></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Social Media Links -->
+                    <div class="space-y-4">
+                        <p class="text-sm font-semibold text-slate-300">Social Media Links</p>
+
+                        <!-- Instagram -->
+                        <div class="relative">
+                            <span class="absolute left-4 top-1/2 -translate-y-1/2 material-symbols-outlined text-slate-500" style="font-size: 20px;">photo_camera</span>
+                            <input type="text"
+                                   asp-for="LInstagram"
+                                   class="w-full pl-12 pr-4 py-3 bg-slate-900/50 border border-slate-700 rounded-lg text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all"
+                                   placeholder="Instagram URL" />
+                        </div>
+
+                        <!-- Twitter -->
+                        <div class="relative">
+                            <span class="absolute left-4 top-1/2 -translate-y-1/2 material-symbols-outlined text-slate-500" style="font-size: 20px;">alternate_email</span>
+                            <input type="text"
+                                   asp-for="LTwitter"
+                                   class="w-full pl-12 pr-4 py-3 bg-slate-900/50 border border-slate-700 rounded-lg text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all"
+                                   placeholder="Twitter / X URL" />
+                        </div>
+
+                        <!-- LinkedIn -->
+                        <div class="relative">
+                            <span class="absolute left-4 top-1/2 -translate-y-1/2 material-symbols-outlined text-slate-500" style="font-size: 20px;">work</span>
+                            <input type="text"
+                                   asp-for="LLinkedIn"
+                                   class="w-full pl-12 pr-4 py-3 bg-slate-900/50 border border-slate-700 rounded-lg text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all"
+                                   placeholder="LinkedIn URL" />
+                        </div>
+
+                        <!-- Facebook -->
+                        <div class="relative">
+                            <span class="absolute left-4 top-1/2 -translate-y-1/2 material-symbols-outlined text-slate-500" style="font-size: 20px;">thumb_up</span>
+                            <input type="text"
+                                   asp-for="LFacebook"
+                                   class="w-full pl-12 pr-4 py-3 bg-slate-900/50 border border-slate-700 rounded-lg text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all"
+                                   placeholder="Facebook URL" />
+                        </div>
+                    </div>
+
+                    <!-- Form Actions -->
+                    <div class="flex items-center gap-4 pt-6 border-t border-slate-800">
+                        <button type="submit"
+                                class="flex-1 flex items-center justify-center gap-2 bg-primary hover:bg-primary/90 text-white px-6 py-3 rounded-lg font-bold transition-all shadow-lg shadow-primary/20">
+                            <span class="material-symbols-outlined" style="font-size: 20px;">save</span>
+                            Save Changes
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Help Card -->
+        <div class="bg-blue-500/10 border border-blue-500/20 rounded-lg p-4">
+            <div class="flex gap-3">
+                <span class="material-symbols-outlined text-blue-400" style="font-size: 24px;">info</span>
+                <div class="flex-1">
+                    <h4 class="text-sm font-semibold text-blue-400 mb-1">Tip</h4>
+                    <p class="text-xs text-slate-400">
+                        Keep your profile information up to date. Adding accurate social media links helps visitors connect with you across different platforms.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

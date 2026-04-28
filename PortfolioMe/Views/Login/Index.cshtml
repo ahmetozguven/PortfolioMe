@@ -1,0 +1,69 @@
+﻿
+
+@model PortfolioMe.Entities.AppUser
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Login</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+</head>
+<body class="bg-[#181818] min-h-screen flex items-center justify-center">
+    <div class="w-full max-w-md">
+        <div class="bg-[#222222] rounded-xl border border-slate-800 shadow-2xl p-8 space-y-6">
+
+            <!-- Logo -->
+            <div class="flex flex-col items-center gap-2">
+                <div class="size-12 bg-[#197fe6] rounded-xl flex items-center justify-center">
+                    <span class="material-symbols-outlined text-white" style="color:white; font-size:28px;">terminal</span>
+                </div>
+                <h1 class="text-white text-2xl font-bold">Admin Panel</h1>
+                <p class="text-slate-400 text-sm">Sign in to your account</p>
+            </div>
+
+            <!-- Error -->
+            @if (ViewBag.Error != null)
+            {
+                <div class="bg-red-500/10 border border-red-500/30 rounded-lg px-4 py-3 flex items-center gap-2">
+                    <span class="material-symbols-outlined text-red-400" style="font-size:18px;">error</span>
+                    <p class="text-red-400 text-sm font-medium">@ViewBag.Error</p>
+                </div>
+            }
+
+            <!-- Form -->
+            <form method="post" class="space-y-4">
+                <div class="space-y-2">
+                    <label class="block text-sm font-semibold text-slate-300">Username</label>
+                    <div class="relative">
+                        <span class="absolute left-4 top-1/2 -translate-y-1/2 material-symbols-outlined text-slate-500" style="font-size:20px;">person</span>
+                        <input type="text" name="Username"
+                               class="w-full pl-12 pr-4 py-3 bg-slate-900/50 border border-slate-700 rounded-lg text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-[#197fe6] focus:border-transparent transition-all"
+                               placeholder="Enter your username" required />
+                    </div>
+                </div>
+
+                <div class="space-y-2">
+                    <label class="block text-sm font-semibold text-slate-300">Password</label>
+                    <div class="relative">
+                        <span class="absolute left-4 top-1/2 -translate-y-1/2 material-symbols-outlined text-slate-500" style="font-size:20px;">lock</span>
+                        <input type="password" name="Password"
+                               class="w-full pl-12 pr-4 py-3 bg-slate-900/50 border border-slate-700 rounded-lg text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-[#197fe6] focus:border-transparent transition-all"
+                               placeholder="Enter your password" required />
+                    </div>
+                </div>
+
+                <button type="submit"
+                        class="w-full flex items-center justify-center gap-2 bg-[#197fe6] hover:bg-[#197fe6]/90 text-white px-6 py-3 rounded-lg font-bold transition-all shadow-lg mt-2">
+                    <span class="material-symbols-outlined" style="font-size:20px;">login</span>
+                    Sign In
+                </button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

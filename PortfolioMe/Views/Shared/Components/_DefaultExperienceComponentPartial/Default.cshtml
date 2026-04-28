@@ -1,0 +1,98 @@
+﻿@model List<PortfolioMe.Entities.Experience>
+<section id="experience">
+
+	<div class="container">
+
+		<!-- section title -->
+		<h2 class="section-title wow fadeInUp">Educations & Experiences</h2>
+
+		<div class="spacer" data-height="60"></div>
+
+		<div class="row">
+
+			<div class="col-md-6">
+
+				<!-- timeline wrapper -->
+				<div class="timeline edu bg-white rounded shadow-dark padding-30 overflow-hidden">
+
+					@{
+						var educationList = Model.Where(x => x.TypeOfExp == "Education").ToList();
+						int eduCount = educationList.Count;
+					}
+
+					@foreach (var item in educationList.Select((value, i) => new { value, i }))
+					{
+						string delay = "";
+						if (item.i == eduCount - 2) delay = "0.2s";
+						else if (item.i == eduCount - 1) delay = "0.4s";
+
+						<div class="timeline-container wow fadeInUp" @(string.IsNullOrEmpty(delay) ? "" : $"data-wow-delay=\"{delay}\"")>
+							<div class="content">
+								<span class="time">@item.value.WorkPeriodDate</span>
+								<h3 class="title">@item.value.Title</h3>
+								<p>@item.value.Description</p>
+							</div>
+						</div>
+					}
+				@* 	@foreach (var item in Model.Where(x=>x.TypeOfExp=="Education"))
+					{
+						<!-- timeline item -->
+						<div class="timeline-container wow fadeInUp" data-wow-delay="0.2s">
+							<div class="content">
+								<span class="time">@item.WorkPeriodDate</span>
+								<h3 class="title">@item.Title</h3>
+								<p>@item.Description</p>
+							</div>
+						</div>
+					} *@
+
+					<!-- main line -->
+					<span class="line"></span>
+
+				</div>
+
+			</div>
+
+			<div class="col-md-6">
+
+				<!-- responsive spacer -->
+				<div class="spacer d-md-none d-lg-none" data-height="30"></div>
+
+				<!-- timeline wrapper -->
+				<div class="timeline exp bg-white rounded shadow-dark padding-30 overflow-hidden">
+										
+					@{
+						var educationList1 = Model.Where(x => x.TypeOfExp == "Work").ToList();
+						int eduCount1 = educationList.Count;
+					}
+
+					@foreach (var item in educationList1.Select((value, i) => new { value, i }))
+					{
+						string delay = "";
+						if (item.i == eduCount1 - 2) delay = "0.2s";
+						else if (item.i == eduCount1 - 1) delay = "0.4s";
+
+						<div class="timeline-container wow fadeInUp" @(string.IsNullOrEmpty(delay) ? "" : $"data-wow-delay=\"{delay}\"")>
+							<div class="content">
+								<span class="time">@item.value.WorkPeriodDate</span>
+								<h3 class="title">@item.value.Title</h3>
+								<p>@item.value.Description</p>
+							</div>
+						</div>
+					}
+
+					@* <!-- timeline item -->
+					<div class="timeline-container wow fadeInUp" data-wow-delay="0.4s">*@
+
+					<!-- main line -->
+					<span class="line"></span>
+
+				</div>
+
+			</div>
+
+		</div>
+
+	</div>
+
+</section>

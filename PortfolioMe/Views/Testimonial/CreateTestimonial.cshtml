@@ -1,0 +1,127 @@
+@model PortfolioMe.Entities.Testimonial
+@{
+    ViewData["Title"] = "CreateTestimonial";
+    Layout = "~/Views/AdminLayout/Index.cshtml";
+}
+
+<div class="flex-1 overflow-y-auto p-8">
+    <div class="max-w-4xl mx-auto space-y-8">
+        <!-- Header Section -->
+        <div class="flex items-center justify-between">
+            <div>
+                <h3 class="text-2xl font-bold text-white">Create a New Testimonial</h3>
+                <p class="text-slate-400 text-sm mt-1">Please fill in the form to add a new testimonial.</p>
+            </div>
+            <a href="/Testimonial/TestimonialList/" class="flex items-center gap-2 bg-slate-700 hover:bg-slate-600 text-white px-5 py-2.5 rounded-lg font-bold text-sm transition-all">
+                <span class="material-symbols-outlined" style="font-size: 20px;">arrow_back</span>
+                Go Back
+            </a>
+        </div>
+
+        <!-- Form Card -->
+        <div class="bg-card-dark rounded-xl border border-slate-800 overflow-hidden shadow-2xl">
+            <div class="p-8">
+                <form method="post" class="space-y-6">
+
+                    <!-- Name Surname -->
+                    <div class="space-y-2">
+                        <label for="NameSurname" class="block text-sm font-semibold text-slate-300">
+                            Name Surname
+                            <span class="text-red-400">*</span>
+                        </label>
+                        <div class="relative">
+                            <span class="absolute left-4 top-1/2 -translate-y-1/2 material-symbols-outlined text-slate-500" style="font-size: 20px;">person</span>
+                            <input type="text"
+                                   id="NameSurname"
+                                   name="NameSurname"
+                                   class="w-full pl-12 pr-4 py-3 bg-slate-900/50 border border-slate-700 rounded-lg text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all"
+                                   placeholder="Ex: John Doe"
+                                   required />
+                        </div>
+                    </div>
+
+                    <!-- Title -->
+                    <div class="space-y-2">
+                        <label for="Title" class="block text-sm font-semibold text-slate-300">
+                            Title / Position
+                            <span class="text-red-400">*</span>
+                        </label>
+                        <div class="relative">
+                            <span class="absolute left-4 top-1/2 -translate-y-1/2 material-symbols-outlined text-slate-500" style="font-size: 20px;">badge</span>
+                            <input type="text"
+                                   id="Title"
+                                   name="Title"
+                                   class="w-full pl-12 pr-4 py-3 bg-slate-900/50 border border-slate-700 rounded-lg text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all"
+                                   placeholder="Ex: CEO at TechCorp"
+                                   required />
+                        </div>
+                    </div>
+
+                    <!-- Comment -->
+                    <div class="space-y-2">
+                        <label for="Comment" class="block text-sm font-semibold text-slate-300">
+                            Comment
+                            <span class="text-red-400">*</span>
+                        </label>
+                        <div class="relative">
+                            <span class="absolute left-4 top-4 material-symbols-outlined text-slate-500" style="font-size: 20px;">format_quote</span>
+                            <textarea id="Comment"
+                                      name="Comment"
+                                      rows="5"
+                                      class="w-full pl-12 pr-4 py-3 bg-slate-900/50 border border-slate-700 rounded-lg text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all resize-none"
+                                      placeholder="Write the testimonial comment here..."
+                                      required></textarea>
+                        </div>
+                        <p class="text-xs text-slate-500 mt-1">Keep the comment honest and concise.</p>
+                    </div>
+
+                    <!-- Image URL -->
+                    <div class="space-y-2">
+                        <label for="ImageUrl" class="block text-sm font-semibold text-slate-300">
+                            Image URL
+                            <span class="text-red-400">*</span>
+                        </label>
+                        <div class="relative">
+                            <span class="absolute left-4 top-1/2 -translate-y-1/2 material-symbols-outlined text-slate-500" style="font-size: 20px;">image</span>
+                            <input type="text"
+                                   id="ImageUrl"
+                                   name="ImageUrl"
+                                   class="w-full pl-12 pr-4 py-3 bg-slate-900/50 border border-slate-700 rounded-lg text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all"
+                                   placeholder="Ex: /images/testimonials/john-doe.png"
+                                   required />
+                        </div>
+                        <p class="text-xs text-slate-500 mt-1">Provide a URL or relative path to the person's photo.</p>
+                    </div>
+
+                    <!-- Form Actions -->
+                    <div class="flex items-center gap-4 pt-6 border-t border-slate-800">
+                        <button type="submit"
+                                class="flex-1 flex items-center justify-center gap-2 bg-primary hover:bg-primary/90 text-white px-6 py-3 rounded-lg font-bold transition-all shadow-lg shadow-primary/20">
+                            <span class="material-symbols-outlined" style="font-size: 20px;">save</span>
+                            Save Testimonial
+                        </button>
+                        <a href="/Testimonial/TestimonialList/"
+                           class="flex-1 flex items-center justify-center gap-2 bg-slate-700 hover:bg-slate-600 text-white px-6 py-3 rounded-lg font-bold transition-all">
+                            <span class="material-symbols-outlined" style="font-size: 20px;">close</span>
+                            Cancel
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Help Card -->
+        <div class="bg-blue-500/10 border border-blue-500/20 rounded-lg p-4">
+            <div class="flex gap-3">
+                <span class="material-symbols-outlined text-blue-400" style="font-size: 24px;">info</span>
+                <div class="flex-1">
+                    <h4 class="text-sm font-semibold text-blue-400 mb-1">Tip</h4>
+                    <p class="text-xs text-slate-400">
+                        Testimonials from real clients or colleagues increase the credibility of your portfolio.
+                        Make sure the photo URL is accessible and the comment reflects genuine feedback.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

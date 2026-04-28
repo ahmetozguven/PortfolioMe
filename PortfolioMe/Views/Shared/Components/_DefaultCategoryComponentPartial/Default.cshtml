@@ -1,0 +1,24 @@
+﻿@* @model List<PortfolioMe.Entities.Category>
+<!-- portfolio filter (desktop) -->
+<ul class="portfolio-filter list-inline wow fadeInUp">
+	<li class="current list-inline-item" data-filter="*">Tümü</li>
+	@foreach (var item in Model)
+	{
+		<li class="list-inline-item" data-filter=".creative">@item.CategoryName</li>
+	}
+</ul>
+ *@
+@model List<PortfolioMe.Entities.Category>
+
+<div>
+    <ul class="portfolio-filter list-inline wow fadeInUp">
+        <li class="current list-inline-item" data-filter="0">Tümü</li>
+        @foreach (var item in Model)
+        {
+            <li class="list-inline-item" data-filter="@item.CategoryId">
+                @item.CategoryName
+            </li>
+        }
+    </ul>
+
+</div>

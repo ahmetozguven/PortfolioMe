@@ -1,0 +1,34 @@
+﻿@model List<PortfolioMe.Entities.Service>
+<section id="services">
+
+	<div class="container">
+
+		<!-- section title -->
+		<h2 class="section-title wow fadeInUp">Services</h2>
+
+		<div class="spacer" data-height="60"></div>
+
+        @{
+            var colors = new[] { "#6C6CE5", "#F9D74C", "#F97B8B" };
+            int index = 0;
+        }
+
+        <div class="row">
+            @foreach (var item in Model)
+            {
+                var color = colors[index % 3];
+                <div class="col-md-4">
+                    <div class="service-box rounded data-background padding-30 text-center text-light shadow-blue" data-color="@color">
+                        <img src="@item.ImageUrl" alt="UI/UX design" />
+                        <h3 class="mb-3 mt-0">@item.Title</h3>
+                        <p class="mb-0">@item.Description</p>
+                    </div>
+                    <div class="spacer d-md-none d-lg-none" data-height="30"></div>
+                </div>
+                index++;
+            }
+        </div>
+
+	</div>
+
+</section>

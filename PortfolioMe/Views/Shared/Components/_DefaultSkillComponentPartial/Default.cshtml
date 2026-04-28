@@ -1,0 +1,28 @@
+﻿@model List<PortfolioMe.Entities.Skill>
+@{
+    Layout = null;
+}
+<div class="col-md-6">
+	<!-- skill item -->
+	@foreach (var item in Model)
+	{
+		<div class="skill-item">
+			<div class="skill-info clearfix">
+				<h4 class="float-left mb-3 mt-0">@item.Title</h4>
+				<span class="float-right">@item.Degree %</span>
+			</div>
+			<div class="progress">
+				<div class="progress-bar"
+					 role="progressbar"
+					 style="width:@item.Degree%;
+			         background-color:@(item.Degree <= 40 ? "red" : item.Degree <= 60 ? "orange" : item.Degree < 80 ? "yellow" : item.Degree <= 90 ? "green" : "blue")"
+					 aria-valuemin="0"
+					 aria-valuemax="100"
+					 aria-valuenow="@item.Degree">
+				</div>
+			</div>
+			<div class="spacer" data-height="20"></div>
+		</div>
+	}
+</div>
+
